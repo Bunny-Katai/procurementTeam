@@ -1,0 +1,29 @@
+## macOS
+.DS_Store
+
+## Root/editor
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+## Node/Vite
+client/node_modules/
+client/dist/
+client/dist-ssr/
+client/*.local
+client/logs/
+client/*.log
+
+## .NET build outputs
+server/**/bin/
+server/**/obj/
+
+## Local databases and backups
+server/src/Procurement.Api/*.db
+server/src/Procurement.Api/*.db-*
+server/src/Procurement.Api/*.backup
+
+## Environment files
+*.local
+*.env
+*.env.*

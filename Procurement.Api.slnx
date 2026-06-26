@@ -1,0 +1,6 @@
+<Solution>
+  <Folder Name="/server/" />
+  <Folder Name="/server/src/">
+    <Project Path="server/src/Procurement.Api/Procurement.Api.csproj" />
+  </Folder>
+</Solution>

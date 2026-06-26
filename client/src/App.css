@@ -1,0 +1,271 @@
+.app-shell {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1.5rem;
+  font-family: 'Avenir Next', 'Segoe UI', sans-serif;
+  color: #18212b;
+}
+
+header h1 {
+  margin-bottom: 0.3rem;
+  color: #0c3c57;
+}
+
+header p {
+  margin-top: 0;
+  color: #40566b;
+}
+
+.message {
+  background: #fff8e8;
+  border: 1px solid #f1d89b;
+  border-radius: 8px;
+  padding: 0.7rem;
+}
+
+.message.success {
+  background: #edf9f1;
+  border-color: #b9e3c5;
+  color: #1f6a36;
+}
+
+.menu-bar {
+  display: flex;
+  gap: 0.5rem;
+  margin: 1rem 0;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  width: 100%;
+}
+
+.menu-button {
+  border: 1px solid #b6c7d5;
+  background: #ffffff;
+  color: #18455f;
+  border-radius: 999px;
+  padding: 0.55rem 0.9rem;
+  cursor: pointer;
+}
+
+.menu-button.active {
+  background: #0e6a95;
+  color: #ffffff;
+  border-color: #0e6a95;
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: start;
+  margin-bottom: 0.8rem;
+}
+
+.nested-controls {
+  margin-bottom: 1rem;
+}
+
+.table-scroll {
+  max-height: 420px;
+  overflow: auto;
+  border: 1px solid #d9e6f0;
+  border-radius: 10px;
+}
+
+.grid {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.one-column {
+  grid-template-columns: 1fr;
+}
+
+.card {
+  background: #ffffff;
+  border: 1px solid #d3e2ec;
+  border-radius: 12px;
+  padding: 1rem;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.06);
+}
+
+.controls {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.8rem;
+  align-items: end;
+}
+
+label {
+  display: grid;
+  gap: 0.4rem;
+  font-size: 0.9rem;
+}
+
+input,
+select,
+button {
+  font: inherit;
+}
+
+input,
+select {
+  border: 1px solid #b6c7d5;
+  border-radius: 8px;
+  padding: 0.45rem 0.5rem;
+}
+
+.quantity-input {
+  width: 5rem;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  background: #f8fbfe;
+}
+
+.quantity-input::placeholder {
+  color: #90a4b6;
+}
+
+.quantity-input:focus {
+  outline: none;
+  border-color: #0e6a95;
+  box-shadow: 0 0 0 3px rgba(14, 106, 149, 0.12);
+}
+
+button {
+  border: none;
+  border-radius: 8px;
+  background: #0e6a95;
+  color: #fff;
+  padding: 0.45rem 0.8rem;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #085274;
+}
+
+button:disabled {
+  cursor: default;
+  background: #6fa1ba;
+}
+
+.helper-text {
+  color: #5a6f82;
+  margin-top: 0;
+}
+
+.order-panel {
+  margin-top: 1rem;
+}
+
+.order-history-panel {
+  margin-top: 1rem;
+}
+
+.order-panel label {
+  margin-bottom: 0.75rem;
+}
+
+.order-panel .button-row {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 1rem;
+}
+
+.selected-list {
+  list-style: none;
+  padding: 0;
+  margin: 0.5rem 0 0;
+}
+
+.selected-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  align-items: center;
+  border-bottom: 1px solid #edf3f7;
+  padding: 0.45rem 0;
+}
+
+.order-list {
+  list-style: none;
+  padding: 0;
+  margin: 0.5rem 0 0;
+}
+
+.order-list-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.7rem 0;
+  border-bottom: 1px solid #edf3f7;
+}
+
+.order-list-item strong {
+  display: block;
+  margin-bottom: 0.2rem;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+
+thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: #ffffff;
+}
+
+th,
+td {
+  border-bottom: 1px solid #e5edf3;
+  padding: 0.45rem;
+  text-align: left;
+  vertical-align: middle;
+}
+
+.empty-state {
+  margin-top: 0.8rem;
+  color: #5d7488;
+}
+
+/* Keep the internal table scrollbar visible on WebKit browsers */
+.table-scroll::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+
+.table-scroll::-webkit-scrollbar-track {
+  background: #edf3f7;
+  border-radius: 999px;
+}
+
+.table-scroll::-webkit-scrollbar-thumb {
+  background: #b7c8d6;
+  border-radius: 999px;
+  border: 3px solid #edf3f7;
+}
+
+.table-scroll::-webkit-scrollbar-thumb:hover {
+  background: #93a9bb;
+}
+
+@media (max-width: 900px) {
+  .menu-bar {
+    justify-content: flex-start;
+  }
+
+  .one-column,
+  .controls {
+    grid-template-columns: 1fr;
+  }
+
+  .app-shell {
+    padding: 1rem;
+  }
+}
