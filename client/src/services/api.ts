@@ -1,4 +1,4 @@
-import type { Order, ProductCatalogItem } from '../types/models'
+import type { Order, ProductCatalogItem, SavedList } from '../types/models'
 
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL ?? 'http://localhost:5109'
 
@@ -37,4 +37,26 @@ export function createOrder(payload: {
 
 export function getOrders() {
   return request<Order[]>('/api/orders')
+}
+
+export function getSavedLists() {
+  return request<SavedList[]>('/api/savedlists')
+}
+
+export function createSavedList(payload: {
+  name: string
+  createdBy: string
+  items: Array<{ productId: number; defaultQuantity: number }>
+}) {
+  return request<SavedList>('/api/savedlists', {
+    method: 'POST',
+    body: JSON.stringify(payload),
+  })
+}
+
+export function createOrderFromSavedList(savedListId: number, submittedBy: string) {
+  return request<Order>(
+    `/api/orders/from-saved-list/${savedListId}?submittedBy=${encodeURIComponent(submittedBy)}`,
+    { method: 'POST' },
+  )
 }
