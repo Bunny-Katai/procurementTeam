@@ -38,11 +38,14 @@ public class ExternalCatalogClient(HttpClient httpClient) : IExternalCatalogClie
         foreach (var item in ReadArray(document.RootElement))
         {
             var id = TryGetInt(item, "id") ?? 0;
+            var sku = TryGetString(item, "sku")
+                ?? TryGetString(item, "productSku")
+                ?? id.ToString(CultureInfo.InvariantCulture);
             var name = TryGetString(item, "name") ?? "Unknown";
             var categoryName = TryGetString(item, "category") ?? "Uncategorized";
             var unit = TryGetString(item, "unit") ?? "each";
             var currentPrice = TryGetDecimal(item, "currentPrice") ?? TryGetDecimal(item, "price");
-            products.Add(new ProductCatalogItemDto(id, name, categoryName, unit, currentPrice));
+            products.Add(new ProductCatalogItemDto(id, sku, name, categoryName, unit, currentPrice));
         }
 
         return products;

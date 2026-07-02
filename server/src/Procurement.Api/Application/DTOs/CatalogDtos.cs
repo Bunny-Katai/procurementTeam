@@ -2,7 +2,7 @@ using Procurement.Api.Domain.Enums;
 
 namespace Procurement.Api.Application.DTOs;
 
-public record ProductCatalogItemDto(int Id, string Name, string Category, string Unit, decimal? CurrentPrice);
+public record ProductCatalogItemDto(int Id, string Sku, string Name, string Category, string Unit, decimal? CurrentPrice);
 
 public record PricePointDto(DateOnly Date, decimal Price);
 

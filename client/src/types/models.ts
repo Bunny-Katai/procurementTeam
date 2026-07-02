@@ -3,6 +3,7 @@ export type ReviewStatus = 'Pending' | 'Approved' | 'Rejected'
 
 export interface ProductCatalogItem {
   id: number
+  sku: string
   name: string
   category: string
   unit: string
